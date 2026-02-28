@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Mastery 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div id="name-screen" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <h2>Teacher's Assistant 🎓</h2>
+            <p>Welcome! Please enter your name to begin:</p>
+            <input type="text" id="student-name-input" placeholder="Student Name">
+            <button onclick="saveName()" class="btn-primary">Start Learning</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Maths Mastery 2026</h1>
+            <div class="stats">
+                <div class="stat-box">Topics: <span id="stat-topics">0</span></div>
+                <div class="stat-box">Progress: <span id="stat-accuracy">0%</span></div>
+            </div>
+        </header>
+
+        <div id="topic-menu"></div>
+
+        <div id="premium-unlock-area" class="premium-box">
+            <h3>🔒 Unlock Module 2</h3>
+            <p>Access Advanced Lessons & Exam Prep</p>
+            <button onclick="unlockPremium()" class="btn-whatsapp">Pay N3,500 via WhatsApp</button>
+            <div class="code-row">
+                <input type="text" id="access-code-input" placeholder="Enter Code">
+                <button onclick="verifyAccessCode()">Verify</button>
+            </div>
+        </div>
+
+        <button onclick="resetProgress()" class="btn-reset">Reset Progress</button>
+    </div>
+
+    <div id="learning-screen" class="full-screen" style="display:none;">
+        <div class="content">
+            <button onclick="exit()" class="btn-exit">✕ Exit</button>
+            <div id="step-teach">
+                <h2 id="teach-title"></h2>
+                <div id="teach-content"></div>
+                <button onclick="playTeacherVoice()" class="btn-audio">🔊 Teacher's Voice</button>
+                <button onclick="goToQuiz()" class="btn-primary">Start Quiz</button>
+            </div>
+            <div id="step-quiz" style="display:none;">
+                <h3 id="quiz-question"></h3>
+                <div id="quiz-options"></div>
+            </div>
+            <div id="step-review" style="display:none;">
+                <h3>Review Mistakes 🔍</h3>
+                <div id="review-list"></div>
+                <button onclick="goToQuiz()" class="btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="certificate-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <canvas id="certificateCanvas" width="800" height="600"></canvas>
+            <button onclick="downloadCertificate()" class="btn-primary">Download</button>
+            <button onclick="closeCert()" class="btn-secondary">Close</button>
+        </div>
+    </div>
+        
+
+    <script src="script.js"></script>
+</body>
+</html>
